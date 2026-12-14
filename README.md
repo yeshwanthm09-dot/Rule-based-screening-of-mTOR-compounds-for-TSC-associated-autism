@@ -76,7 +76,7 @@ python3 Run_one_job.py jobs.jsonl 0 565 data sensitivity
 python3 collect_results.py sensitivity results
 ```
 
-## What is in results/
+### What is in results/
 
 - `final_prioritised_set.csv` - the 48 compounds
 - `explanations.txt` - worked examples showing which rules fired and why
@@ -90,7 +90,7 @@ python3 collect_results.py sensitivity results
 - `lodo_runs.csv` - the leave one-paper-out runs
 
 
-## The data is retrived from public ligand database
+### The data is retrived from public ligand database
 
 ChEMBL release 37, from the EMBL-EBI ChEMBL web services,
 https://www.ebi.ac.uk/chembl/. ChEMBL data is CC BY-SA 3.0.
