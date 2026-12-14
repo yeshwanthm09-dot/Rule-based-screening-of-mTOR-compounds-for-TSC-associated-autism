@@ -5,7 +5,7 @@ Final project for BMIN 5200.
 
 ## What this does
 
-Tuberous sclerosis complex is caused by loss of TSC1 or TSC2. That leaves mTOR
+This is project for BMIN 5200. Tuberous sclerosis complex is caused by loss of TSC1 or TSC2. That leaves mTOR
 signalling switched on, and about 40% of children with TSC also have autism.
 So mTOR inhibitors are worth looking at.
 
@@ -68,25 +68,11 @@ to run the download scripts first.
 
 
 ### The parameter sweep
-
-The sweep reruns the screen 252 times with different threshold settings, plus
-313 more runs each leaving out one source paper, to see how much the answer
-depends on the choices I made. The results are already in `results/`, so you do
-not need to run it.
-
-On a cluster:
-
+```
+running on computer:
 ```
 python3 make_job_list.py
-sbatch submit_hpc.sh <path to this folder on the cluster>
-python3 collect_results.py sensitivity results
-```
-
-On one machine:
-
-```
-python3 make_job_list.py
-python3 run_one_job.py jobs.jsonl 0 565 data sensitivity
+python3 Run_one_job.py jobs.jsonl 0 565 data sensitivity
 python3 collect_results.py sensitivity results
 ```
 
@@ -95,16 +81,16 @@ python3 collect_results.py sensitivity results
 - `final_prioritised_set.csv` - the 48 compounds
 - `explanations.txt` - worked examples showing which rules fired and why
 - `all_compounds.csv` - all 5,465 compounds with their answer and the reason
-- `validation.json` - the known-inhibitor and negative-control results
+- `validation.json` - the known inhibitor and negative control results
 - `selectivity.csv` - PI3K selectivity
 - `complex_selectivity.csv` - mTORC1 against mTORC2, 87 compounds
 - `scaffolds.csv` - scaffold families
 - `sensitivity_grid.csv` - the 252 threshold combinations
 - `precision_recall.csv` - precision and recall for each of those
-- `lodo_runs.csv` - the leave-one-paper-out runs
+- `lodo_runs.csv` - the leave one-paper-out runs
 
 
-## Where the data comes from
+## The data is retrived from public ligand database
 
 ChEMBL release 37, from the EMBL-EBI ChEMBL web services,
 https://www.ebi.ac.uk/chembl/. ChEMBL data is CC BY-SA 3.0.
